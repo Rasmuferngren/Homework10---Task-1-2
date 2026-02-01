@@ -31,7 +31,7 @@ export function toHashtable(people: People, relations: Relations): PersonTable {
     function poeple_list_helper(people: People): void {
 
         if (is_null(people)) {
-            return;
+            return undefined;
         } else {
             const current_person = head(people);
             const current_id = head(current_person);
@@ -50,7 +50,7 @@ export function toHashtable(people: People, relations: Relations): PersonTable {
 
     function person_relations(relations: Relations): void {
         if (is_null(relations)) {
-
+            return undefined;
         } else {
             const current_relation = head(relations)
             const parent_id = head(current_relation)
@@ -95,12 +95,16 @@ export function descendants(ht: PersonTable, id: number): Array<number> | undefi
 
     const arr: Array<number> = [];
 
+    const seen = new Set<number>();
+
     const helper = (currentid: number): void => {
         const person = ph_lookup(ht, currentid);
         if (person === undefined) return;
 
-        for (let i = 0; i < parent_record.children.length; i++) {
+        for (let i = 0; i < person.children.length; i++) {
             const child_id = person.children[i];
+            if (child_id === undefined || seen.has(child_id)) continue;
+            seen.add(child_id);
             arr.push(child_id);
             helper(child_id);
         }
