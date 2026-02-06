@@ -23,7 +23,7 @@ export type PersonTable = ProbingHashtable<number, Person>;
  * @return Returns a hash table with a Person record for each person from people
  *     that includes all relationships according relations.
  */
-export function toHashtable(people: People, relations: Relations): PersonTable {
+export function toHashtable(people: People, relations: Relations): PersonTable { 
     const hashf = (id: number): number => id;
 
     const ht: PersonTable = ph_empty(length(people), hashf);
@@ -57,8 +57,7 @@ export function toHashtable(people: People, relations: Relations): PersonTable {
             const child_id = tail(current_relation)
 
             const parent_record: Person | undefined = ph_lookup(ht, parent_id);
-            const child_record = ph_lookup(ht, child_id);
-
+            const child_record = ph_lookup(ht, child_id);            
 
             if (parent_record !== undefined && child_record !== undefined) {
                 parent_record.children.push(child_id);

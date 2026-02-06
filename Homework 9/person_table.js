@@ -68,16 +68,12 @@ function descendants(ht, id) {
     if (parent_record === undefined)
         return undefined;
     var arr = [];
-    var seen = new Set();
     var helper = function (currentid) {
         var person = (0, hashtables_1.ph_lookup)(ht, currentid);
         if (person === undefined)
             return;
-        for (var i = 0; i < person.children.length; i++) {
+        for (var i = 0; i < parent_record.children.length; i++) {
             var child_id = person.children[i];
-            if (child_id === undefined || seen.has(child_id))
-                continue;
-            seen.add(child_id);
             arr.push(child_id);
             helper(child_id);
         }
